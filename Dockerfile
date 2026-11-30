@@ -1,23 +1,33 @@
 FROM quay.io/jupyter/base-notebook:python-3.12
 
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git curl wget unzip nano vim-tiny zip ca-certificates build-essential \
-    sudo \
+# تجنب build-essential (غير مطلوب — proot يُحمّل كـbinary) وإضافة
+# صلابة لـapt: إعادة محاولات للمرايا + --fix-missing.
+RUN for i in 1 2 3; do \
+      apt-get update -o Acquire::Retries=5 && break || sleep 5; \
+    done \
+    && apt-get install -y --no-install-recommends --fix-missing \
+    git curl wget unzip nano vim-tiny zip ca-certificates sudo \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # ---- XFCE desktop + X server + dbus (للعرض عبر Chrome Remote Desktop) ----
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN for i in 1 2 3; do \
+      apt-get update -o Acquire::Retries=5 && break || sleep 5; \
+    done \
+    && apt-get install -y --no-install-recommends --fix-missing \
     xfce4 xfce4-terminal xfce4-goodies dbus-x11 dbus \
     x11-xserver-utils xvfb \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # ---- Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render ----
-RUN curl -fsSL -o /tmp/chrome-remote-desktop.deb \
+RUN for i in 1 2 3; do \
+      apt-get update -o Acquire::Retries=5 && break || sleep 5; \
+    done \
+    && apt-get -f install -y --fix-missing \
+    && curl -fsSL -o /tmp/chrome-remote-desktop.deb \
       https://dl.google.com/linux/direct/chrome-remote-desktop-current-amd64.deb \
-    && apt-get update \
-    && apt-get -f install -y \
     && dpkg -i /tmp/chrome-remote-desktop.deb \
+    && apt-get -f install -y --fix-missing \
     && rm -f /tmp/chrome-remote-desktop.deb \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
