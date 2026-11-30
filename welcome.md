@@ -10,17 +10,27 @@ Welcome to your browser-based Python workspace.
 ## Chrome Remote Desktop + XFCE (الـPIN من ترمينال الـJupyter)
 
 - **الـPIN لا يُوضع في Docker** — تُدخله تفاعلياً في الترمينال.
-- افتح **ترمينال** من JupyterLab ثم نفذ:
+- **Chrome Remote Desktop يُنصَب في الترمينال** (ليس في الـDocker build).
 
-  ```bash
-  start-remote-desktop
-  ```
+### الوصفة (بعد تنصيب proot):
+1. افتح **ترمينال** في JupyterLab
+2. نفذ:
 
-- سيطلب الـPIN (6 أرقام) — أدخله. بعدها يُشغّل الـhost (XFCE داخل proot).
-- افتح `https://remotedesktop.google.com/_/` من جهازك، اختر الجهاز
-  وأدخل الـPIN نفسه لرؤية شاشة XFCE.
-- (بدلاً من ذلك، يمكن استخدام الواجهة: `/crd-panel` — لكن الـPIN يبقى
-  تدخلاً يدوياً.)
+   ```bash
+   install-crd        # تنصيب Chrome Remote Desktop (في الترمينال)
+   ```
+
+3. نفذ:
+
+   ```bash
+   run                # تشغيل desktop — سيطلب الـPIN (6 أرقام)
+   ```
+
+4. أدخل الـPIN → افتح `https://remotedesktop.google.com/_/` من جهازك،
+   اختر الجهاز وأدخل الـPIN نفسه لرؤية شاشة XFCE.
+
+(يمكن أيضاً استخدام الواجهة `/crd-panel` بعد التنصيب — لكن الـPIN يبقى
+تدخلاً يدوياً.)
 
 ## رابط الـcode على GitHub
 

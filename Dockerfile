@@ -19,30 +19,9 @@ RUN for i in 1 2 3; do \
     x11-xserver-utils xvfb \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# ---- Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render ----
-# (الرابط الرسمي: chrome-remote-desktop_current_amd64.deb — بشرطة سفلية)
-# apt-get install للـdeb مباشرةً يحل الاعتماديات تلقائياً (أفضل من dpkg -i).
-# سقيفة: repo جوجل الرسمي لو فشل التحميل المباشر.
-RUN for i in 1 2 3; do \
-      apt-get update -o Acquire::Retries=5 && break || sleep 5; \
-    done \
-    && apt-get -f install -y --fix-missing \
-    && ( \
-        curl -fsSL --retry 5 --retry-delay 3 -o /tmp/chrome-remote-desktop.deb \
-          https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb \
-        && apt-get install -y --fix-missing /tmp/chrome-remote-desktop.deb \
-       ) || { \
-        echo "Direct .deb failed — using Google apt repository fallback..."; \
-        mkdir -p /etc/apt/keyrings; \
-        curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
-          | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg; \
-        echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
-          > /etc/apt/sources.list.d/google-chrome.list; \
-        apt-get update -o Acquire::Retries=5; \
-        apt-get install -y --fix-missing chrome-remote-desktop; \
-       } \
-    && rm -f /tmp/chrome-remote-desktop.deb \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+# ---- Chrome Remote Desktop ----
+# يُنصب عند التشغيل (runtime) في ترمينال الـJupyter عبر install-crd.sh
+# (رابط جوجل متقطع في بيئة الـbuild — التنصيب في الترمينال أكثر متانةً).
 
 # ---- PRoot (للدخول إلى بيئة root) ----
 # المحاولة الأولى من المصدر الرسمي، والبديل من GitHub release
@@ -59,8 +38,9 @@ RUN printf '#!/bin/sh\nexec /etc/X11/Xsession /usr/bin/xfce4-session\n' \
       > /etc/chrome-remote-desktop-session \
     && chmod +x /etc/chrome-remote-desktop-session
 
-# إضافة المستخدم إلى مجموعة chrome-remote-desktop
-RUN usermod -aG chrome-remote-desktop ${NB_UID}
+# صلاحية sudo بدون مرور للمستخدم (للتنصيب في الترمينال عبر install-crd.sh)
+RUN echo "jovyan ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/jovyan \
+    && chmod 440 /etc/sudoers.d/jovyan
 
 USER ${NB_UID}
 WORKDIR /home/jovyan
@@ -77,10 +57,12 @@ COPY --chown=${NB_UID}:${NB_GID} start.sh /usr/local/bin/evilsaad-start
 COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-remote
 COPY --chown=${NB_UID}:${NB_GID} start-remote-desktop.sh /usr/local/bin/start-remote-desktop
 COPY --chown=${NB_UID}:${NB_GID} run.sh /usr/local/bin/run
+COPY --chown=${NB_UID}:${NB_GID} install-crd.sh /usr/local/bin/install-crd
 COPY crd_panel.py /opt/jupyter/crd_panel.py
 
 RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote \
-             /usr/local/bin/start-remote-desktop /usr/local/bin/run && \
+             /usr/local/bin/start-remote-desktop /usr/local/bin/run \
+             /usr/local/bin/install-crd && \
     mkdir -p /home/jovyan/work && \
     printf '\n# EVILSAAD JUPYTER\nprintf "\\033[1;35mEVILSAAD JUPYTER\\033[0m\\nPython workspace ready.\\n"\n' >> /home/jovyan/.bashrc
 

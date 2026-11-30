@@ -29,6 +29,15 @@ if [ ! -x "$START" ]; then
     exit 1
 fi
 
+# ---------- التحقق من Chrome Remote Desktop (ينصب في الترمينال) ----------
+if [ ! -x /opt/google/chrome-remote-desktop/chrome-remote-desktop ]; then
+    echo "Chrome Remote Desktop غير مركّب — تنصيبه الآن في الترمينال ..."
+    sudo bash /usr/local/bin/install-crd.sh || {
+        echo "خطأ: تنصيب Chrome Remote Desktop فشل."
+        exit 1
+    }
+fi
+
 echo "============================================================"
 echo " تشغيل desktop: XFCE + Chrome Remote Desktop (داخل proot)"
 echo " أدخل الـPIN (6 أرقام) عند الطلب ..."
