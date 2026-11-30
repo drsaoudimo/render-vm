@@ -8,21 +8,27 @@ fi
 
 PORT="${PORT:-10000}"
 
-# ---- Chrome Remote Desktop (headless host) ----
-# الـPIN من متغير البيئة CRD_PIN (يعدّله المستخدم في لوحة Render)،
-# وإن لم يُعرّف يُولّد PIN عشوائي ويُسجّله في الـlog.
-CRD_PIN="${CRD_PIN:-}"
-if [ -z "$CRD_PIN" ]; then
-    CRD_PIN="$(shuf -i 100000-999999 -n 1)"
-    echo "CRD_PIN not set — generated: ${CRD_PIN} (visible in service logs)"
-fi
-if command -v chrome-remote-desktop >/dev/null 2>&1; then
-    echo "${CRD_PIN}" | chrome-remote-desktop headless \
-        > /var/log/chrome-remote-desktop-headless.log 2>&1 &
-    echo "Chrome Remote Desktop headless host started (PIN: ${CRD_PIN})"
-    echo "Connect via https://remotedesktop.google.com/_/ and enter the PIN."
+# ---- Chrome Remote Desktop + XFCE (داخل بيئة proot) ----
+# الـrootfs يستخدم binds لأدلّة الـcontainer، لذا يحتوي على XFCE + CRD
+# المركّبين في الصورة. الـPIN من متغير البيئة CRD_PIN (لوحة Render).
+if [ -x /usr/local/bin/proot ] && [ -d /opt/proot-env ]; then
+    CRD_PIN="${CRD_PIN:-}"
+    [ -z "$CRD_PIN" ] && CRD_PIN="$(shuf -i 100000-999999 -n 1)"
+    echo "Starting XFCE + Chrome Remote Desktop inside proot (PIN: ${CRD_PIN})..."
+    CRD_PIN="$CRD_PIN" CRD_LOG=/tmp/chrome-remote-desktop-xfce.log \
+        /usr/local/bin/proot \
+        --rootfs=/opt/proot-env \
+        -w /home/jovyan \
+        -b /usr -b /bin -b /sbin -b /lib -b /lib64 \
+        -b /opt -b /var -b /etc -b /home \
+        -b /dev -b /sys -b /proc -b /tmp \
+        --kill-on-exit \
+        /bin/bash /usr/local/bin/start-xfce-remote.sh \
+        > /tmp/crd-xfce-outer.log 2>&1 &
+    echo "XFCE + Chrome Remote Desktop (proot) launched."
+    echo "Connect via https://remotedesktop.google.com/_/ and enter PIN: ${CRD_PIN}"
 else
-    echo "WARNING: chrome-remote-desktop not installed — skipping headless host."
+    echo "WARNING: proot or /opt/proot-env missing — skipping XFCE desktop."
 fi
 
 echo "============================================================"

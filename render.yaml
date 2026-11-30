@@ -13,3 +13,6 @@ services:
       # ويمكن استبداله بالـPIN الذي تريده من لوحة Render (Environment).
       - key: CRD_PIN
         generateValue: true
+      # اسم جهاز الـremote desktop (اختياري).
+      - key: CRD_HOST_NAME
+        value: "render-desktop"

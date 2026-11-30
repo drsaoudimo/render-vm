@@ -3,9 +3,16 @@ FROM quay.io/jupyter/base-notebook:python-3.12
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl wget unzip nano vim-tiny zip ca-certificates build-essential \
+    sudo \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render
+# ---- XFCE desktop + X server + dbus (للعرض عبر Chrome Remote Desktop) ----
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    xfce4 xfce4-terminal xfce4-goodies dbus-x11 dbus \
+    x11-xserver-utils xvfb \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ---- Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render ----
 RUN curl -fsSL -o /tmp/chrome-remote-desktop.deb \
       https://dl.google.com/linux/direct/chrome-remote-desktop-current-amd64.deb \
     && apt-get update \
@@ -13,6 +20,24 @@ RUN curl -fsSL -o /tmp/chrome-remote-desktop.deb \
     && dpkg -i /tmp/chrome-remote-desktop.deb \
     && rm -f /tmp/chrome-remote-desktop.deb \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ---- PRoot (للدخول إلى بيئة root) ----
+# المحاولة الأولى من المصدر الرسمي، والبديل من GitHub release
+RUN curl -fsSL -o /usr/local/bin/proot https://proot.gitlab.io/proot/bin/proot \
+    || curl -fsSL -o /usr/local/bin/proot \
+         https://github.com/proot-me/proot/releases/download/v5.5.0/proot \
+    && chmod +x /usr/local/bin/proot
+
+# ---- هيكل rootfs لـproot (binds أدلّة الـcontainer → يحتوي على XFCE + CRD) ----
+RUN mkdir -p /opt/proot-env/root /opt/proot-env/home /opt/proot-env/tmp /opt/proot-env/run
+
+# ---- سكربت الـsession: ما يشتغله CRD عند الاتصال (يُظهر XFCE) ----
+RUN printf '#!/bin/sh\nexec /etc/X11/Xsession /usr/bin/xfce4-session\n' \
+      > /etc/chrome-remote-desktop-session \
+    && chmod +x /etc/chrome-remote-desktop-session
+
+# إضافة المستخدم إلى مجموعة chrome-remote-desktop
+RUN usermod -aG chrome-remote-desktop ${NB_UID}
 
 USER ${NB_UID}
 WORKDIR /home/jovyan
@@ -26,8 +51,9 @@ RUN python -m pip install --no-cache-dir --upgrade pip && \
 COPY --chown=${NB_UID}:${NB_GID} jupyter_server_config.py /home/jovyan/.jupyter/jupyter_server_config.py
 COPY --chown=${NB_UID}:${NB_GID} welcome.md /home/jovyan/work/README-EVILSAAD.md
 COPY --chown=${NB_UID}:${NB_GID} start.sh /usr/local/bin/evilsaad-start
+COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-remote
 
-RUN chmod +x /usr/local/bin/evilsaad-start && \
+RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote && \
     mkdir -p /home/jovyan/work && \
     printf '\n# EVILSAAD JUPYTER\nprintf "\\033[1;35mEVILSAAD JUPYTER\\033[0m\\nPython workspace ready.\\n"\n' >> /home/jovyan/.bashrc
 

@@ -128,7 +128,11 @@ if [ ! -f "$ROOTFS_DIR/.installed" ]; then
 #!/bin/bash
 export DEBIAN_FRONTEND=noninteractive
 apt update -y || true
-apt install -y sudo curl wget git openssh-server ca-certificates || true
+# حزم الأساس + واجهة XFCE الرسومية (للعرض عبر Chrome Remote Desktop)
+apt install -y \
+    sudo curl wget git openssh-server ca-certificates \
+    xfce4 xfce4-terminal xfce4-goodies dbus-x11 dbus \
+    x11-xserver-utils xvfb || true
 echo "root:root" | chpasswd
 mkdir -p /var/run/sshd
 echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
