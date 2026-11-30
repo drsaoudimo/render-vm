@@ -9,9 +9,10 @@ fi
 PORT="${PORT:-10000}"
 
 # ---- Chrome Remote Desktop + XFCE (داخل بيئة proot) ----
-# الـrootfs يستخدم binds لأدلّة الـcontainer، لذا يحتوي على XFCE + CRD
-# المركّبين في الصورة. الـPIN من متغير البيئة CRD_PIN (لوحة Render).
-if [ -x /usr/local/bin/proot ] && [ -d /opt/proot-env ]; then
+# يتم تشغيل desktop عند الطلب فقط (من لوحة /crd-panel عند الضغط على
+# "تفعيل/تحديث الـPIN") لتجنب استهلاك الذاكرة. إذا أردت تشغيله تلقائياً
+# عند تشغيل الخدمة، عيّن متغير البيئة CRD_AUTOSTART=1 في لوحة Render.
+if [ "${CRD_AUTOSTART:-0}" = "1" ] && [ -x /usr/local/bin/proot ] && [ -d /opt/proot-env ]; then
     CRD_PIN="${CRD_PIN:-}"
     [ -z "$CRD_PIN" ] && CRD_PIN="$(shuf -i 100000-999999 -n 1)"
     echo "Starting XFCE + Chrome Remote Desktop inside proot (PIN: ${CRD_PIN})..."
@@ -28,7 +29,8 @@ if [ -x /usr/local/bin/proot ] && [ -d /opt/proot-env ]; then
     echo "XFCE + Chrome Remote Desktop (proot) launched."
     echo "Connect via https://remotedesktop.google.com/_/ and enter PIN: ${CRD_PIN}"
 else
-    echo "WARNING: proot or /opt/proot-env missing — skipping XFCE desktop."
+    echo "Desktop (XFCE + Chrome Remote Desktop) is ON-DEMAND."
+    echo "Start it from the web panel: /crd-panel  ->  تفعيل / تحديث الـPIN"
 fi
 
 echo "============================================================"
