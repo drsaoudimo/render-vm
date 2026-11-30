@@ -52,6 +52,7 @@ COPY --chown=${NB_UID}:${NB_GID} jupyter_server_config.py /home/jovyan/.jupyter/
 COPY --chown=${NB_UID}:${NB_GID} welcome.md /home/jovyan/work/README-EVILSAAD.md
 COPY --chown=${NB_UID}:${NB_GID} start.sh /usr/local/bin/evilsaad-start
 COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-remote
+COPY crd_panel.py /opt/jupyter/crd_panel.py
 
 RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote && \
     mkdir -p /home/jovyan/work && \
