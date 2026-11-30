@@ -9,3 +9,7 @@ services:
         generateValue: true
       - key: PORT
         value: "10000"
+      # PIN خاص بـChrome Remote Desktop headless. يُولّد تلقائياً،
+      # ويمكن استبداله بالـPIN الذي تريده من لوحة Render (Environment).
+      - key: CRD_PIN
+        generateValue: true

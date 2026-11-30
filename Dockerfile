@@ -5,6 +5,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl wget unzip nano vim-tiny zip ca-certificates build-essential \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
+# Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render
+RUN curl -fsSL -o /tmp/chrome-remote-desktop.deb \
+      https://dl.google.com/linux/direct/chrome-remote-desktop-current-amd64.deb \
+    && apt-get update \
+    && apt-get -f install -y \
+    && dpkg -i /tmp/chrome-remote-desktop.deb \
+    && rm -f /tmp/chrome-remote-desktop.deb \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 USER ${NB_UID}
 WORKDIR /home/jovyan
 
