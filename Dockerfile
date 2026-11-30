@@ -7,7 +7,7 @@ RUN for i in 1 2 3; do \
       apt-get update -o Acquire::Retries=5 && break || sleep 5; \
     done \
     && apt-get install -y --no-install-recommends --fix-missing \
-    git curl wget unzip nano vim-tiny zip ca-certificates sudo \
+    git curl wget unzip nano vim-tiny zip ca-certificates sudo gnupg \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # ---- XFCE desktop + X server + dbus (للعرض عبر Chrome Remote Desktop) ----
@@ -21,14 +21,26 @@ RUN for i in 1 2 3; do \
 
 # ---- Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render ----
 # (الرابط الرسمي: chrome-remote-desktop_current_amd64.deb — بشرطة سفلية)
+# apt-get install للـdeb مباشرةً يحل الاعتماديات تلقائياً (أفضل من dpkg -i).
+# سقيفة: repo جوجل الرسمي لو فشل التحميل المباشر.
 RUN for i in 1 2 3; do \
       apt-get update -o Acquire::Retries=5 && break || sleep 5; \
     done \
     && apt-get -f install -y --fix-missing \
-    && curl -fsSL -o /tmp/chrome-remote-desktop.deb \
-      https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb \
-    && dpkg -i /tmp/chrome-remote-desktop.deb \
-    && apt-get -f install -y --fix-missing \
+    && ( \
+        curl -fsSL --retry 5 --retry-delay 3 -o /tmp/chrome-remote-desktop.deb \
+          https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb \
+        && apt-get install -y --fix-missing /tmp/chrome-remote-desktop.deb \
+       ) || { \
+        echo "Direct .deb failed — using Google apt repository fallback..."; \
+        mkdir -p /etc/apt/keyrings; \
+        curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
+          | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg; \
+        echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
+          > /etc/apt/sources.list.d/google-chrome.list; \
+        apt-get update -o Acquire::Retries=5; \
+        apt-get install -y --fix-missing chrome-remote-desktop; \
+       } \
     && rm -f /tmp/chrome-remote-desktop.deb \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -64,9 +76,11 @@ COPY --chown=${NB_UID}:${NB_GID} welcome.md /home/jovyan/work/README-EVILSAAD.md
 COPY --chown=${NB_UID}:${NB_GID} start.sh /usr/local/bin/evilsaad-start
 COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-remote
 COPY --chown=${NB_UID}:${NB_GID} start-remote-desktop.sh /usr/local/bin/start-remote-desktop
+COPY --chown=${NB_UID}:${NB_GID} run.sh /usr/local/bin/run
 COPY crd_panel.py /opt/jupyter/crd_panel.py
 
-RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote && \
+RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote \
+             /usr/local/bin/start-remote-desktop /usr/local/bin/run && \
     mkdir -p /home/jovyan/work && \
     printf '\n# EVILSAAD JUPYTER\nprintf "\\033[1;35mEVILSAAD JUPYTER\\033[0m\\nPython workspace ready.\\n"\n' >> /home/jovyan/.bashrc
 
