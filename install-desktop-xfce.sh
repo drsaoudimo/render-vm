@@ -36,7 +36,7 @@ apt-get install -y \
 
 # ---------- 3) Chrome Remote Desktop ----------
 echo "[3/4] تنصيب Chrome Remote Desktop ..."
-DEB_URL="https://dl.google.com/linux/direct/chrome-remote-desktop-current-amd64.deb"
+DEB_URL="https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb"
 DEB_FILE="/tmp/chrome-remote-desktop-current-amd64.deb"
 if curl -fsS --max-time 20 -o /dev/null "$DEB_URL" 2>/dev/null; then
     curl -fSL --retry 5 --retry-delay 2 -o "$DEB_FILE" "$DEB_URL"

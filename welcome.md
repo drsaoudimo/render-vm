@@ -7,16 +7,31 @@ Welcome to your browser-based Python workspace.
 - **Python:** Python 3 with NumPy, pandas, Matplotlib, seaborn, SciPy and scikit-learn.
 - **Git:** Git is installed in the container.
 
-## Chrome Remote Desktop + XFCE (عند الطلب)
+## Chrome Remote Desktop + XFCE (الـPIN من ترمينال الـJupyter)
 
-- افتح الواجهة: **`/crd-panel`** (محمية بـ`JUPYTER_TOKEN`).
-- أدخل الـPIN (6 أرقام) واضغط **تفعيل / تحديث الـPIN** → يُشغّل الـhost
-  (XFCE + Chrome Remote Desktop داخل proot).
-- اضغط **اتصال** لفتح `https://remotedesktop.google.com/_/` واختر الجهاز
-  وأدخل الـPIN لرؤية شاشة XFCE.
-- الـdesktop **لا يُشغّل تلقائياً** (لتجنب استهلاك الذاكرة). لتشغيله تلقائياً
-  عند تشغيل الخدمة، عيّن `CRD_AUTOSTART=1` في بيئة Render.
-- الـPIN يُولّد تلقائياً في بيئة `CRD_PIN` (يمكن تغييره من لوحة Render).
+- **الـPIN لا يُوضع في Docker** — تُدخله تفاعلياً في الترمينال.
+- افتح **ترمينال** من JupyterLab ثم نفذ:
+
+  ```bash
+  start-remote-desktop
+  ```
+
+- سيطلب الـPIN (6 أرقام) — أدخله. بعدها يُشغّل الـhost (XFCE داخل proot).
+- افتح `https://remotedesktop.google.com/_/` من جهازك، اختر الجهاز
+  وأدخل الـPIN نفسه لرؤية شاشة XFCE.
+- (بدلاً من ذلك، يمكن استخدام الواجهة: `/crd-panel` — لكن الـPIN يبقى
+  تدخلاً يدوياً.)
+
+## رابط الـcode على GitHub
+
+- المستودع: **https://github.com/drsaoudimo/render-vm**
+- الفرع: `arena/a2920148-render-vm`
+- السكربتات الأساسية:
+  - `start-remote-desktop.sh` — تشغيل desktop من الترمينال
+  - `start-xfce-remote.sh` — تفعيل الـhost بالـPIN داخل proot
+  - `install-desktop-xfce.sh` — تنصيب XFCE + CRD (عند الحاجة)
+  - `crd_panel.py` — لوحة التحكم الويب (اختياري)
+  - `solve-wget-locked.sh` — حل مشاكل wget + proot/rootfs
 
 ## Important deployment notes
 

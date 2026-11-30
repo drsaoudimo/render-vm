@@ -20,12 +20,13 @@ RUN for i in 1 2 3; do \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # ---- Chrome Remote Desktop (headless host) — مركّب وقت البناء على Render ----
+# (الرابط الرسمي: chrome-remote-desktop_current_amd64.deb — بشرطة سفلية)
 RUN for i in 1 2 3; do \
       apt-get update -o Acquire::Retries=5 && break || sleep 5; \
     done \
     && apt-get -f install -y --fix-missing \
     && curl -fsSL -o /tmp/chrome-remote-desktop.deb \
-      https://dl.google.com/linux/direct/chrome-remote-desktop-current-amd64.deb \
+      https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb \
     && dpkg -i /tmp/chrome-remote-desktop.deb \
     && apt-get -f install -y --fix-missing \
     && rm -f /tmp/chrome-remote-desktop.deb \
@@ -62,6 +63,7 @@ COPY --chown=${NB_UID}:${NB_GID} jupyter_server_config.py /home/jovyan/.jupyter/
 COPY --chown=${NB_UID}:${NB_GID} welcome.md /home/jovyan/work/README-EVILSAAD.md
 COPY --chown=${NB_UID}:${NB_GID} start.sh /usr/local/bin/evilsaad-start
 COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-remote
+COPY --chown=${NB_UID}:${NB_GID} start-remote-desktop.sh /usr/local/bin/start-remote-desktop
 COPY crd_panel.py /opt/jupyter/crd_panel.py
 
 RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote && \
