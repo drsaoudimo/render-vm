@@ -12,12 +12,12 @@ Welcome to your browser-based Python workspace.
 - **الـPIN لا يُوضع في Docker** — تُدخله تفاعلياً في الترمينال.
 - **Chrome Remote Desktop يُنصَب في الترمينال** (ليس في الـDocker build).
 
-### الوصفة (بعد تنصيب proot):
+### الوصفة (بالترتيب: proot أولاً، ثم Google RDP):
 1. افتح **ترمينال** في JupyterLab
-2. نفذ:
+2. نفذ السكربت الذي ينفذ الترتيب بدلًا عنك:
 
    ```bash
-   install-crd        # تنصيب Chrome Remote Desktop (في الترمينال)
+   setup-desktop      # 1) proot (root)  →  2) Google RDP (Chrome Remote Desktop)
    ```
 
 3. نفذ:
@@ -28,6 +28,9 @@ Welcome to your browser-based Python workspace.
 
 4. أدخل الـPIN → افتح `https://remotedesktop.google.com/_/` من جهازك،
    اختر الجهاز وأدخل الـPIN نفسه لرؤية شاشة XFCE.
+
+(يمكن فصل الخطوتين: `proot-shell` للدخول إلى proot، ثم `install-crd` لتنصيب RDP،
+ثم `run` للتشغيل.)
 
 (يمكن أيضاً استخدام الواجهة `/crd-panel` بعد التنصيب — لكن الـPIN يبقى
 تدخلاً يدوياً.)
