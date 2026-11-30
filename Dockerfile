@@ -60,12 +60,15 @@ COPY --chown=${NB_UID}:${NB_GID} run.sh /usr/local/bin/run
 COPY --chown=${NB_UID}:${NB_GID} install-crd.sh /usr/local/bin/install-crd
 COPY --chown=${NB_UID}:${NB_GID} proot-shell.sh /usr/local/bin/proot-shell
 COPY --chown=${NB_UID}:${NB_GID} setup-desktop.sh /usr/local/bin/setup-desktop
+COPY --chown=${NB_UID}:${NB_GID} proot-rdp.sh /usr/local/bin/proot-rdp
+COPY --chown=${NB_UID}:${NB_GID} run-rdp.sh /usr/local/bin/run-rdp
 COPY crd_panel.py /opt/jupyter/crd_panel.py
 
 RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote \
              /usr/local/bin/start-remote-desktop /usr/local/bin/run \
              /usr/local/bin/install-crd /usr/local/bin/proot-shell \
-             /usr/local/bin/setup-desktop && \
+             /usr/local/bin/setup-desktop /usr/local/bin/proot-rdp \
+             /usr/local/bin/run-rdp && \
     mkdir -p /home/jovyan/work && \
     printf '\n# EVILSAAD JUPYTER\nprintf "\\033[1;35mEVILSAAD JUPYTER\\033[0m\\nPython workspace ready.\\n"\n' >> /home/jovyan/.bashrc
 

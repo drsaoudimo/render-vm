@@ -7,12 +7,40 @@ Welcome to your browser-based Python workspace.
 - **Python:** Python 3 with NumPy, pandas, Matplotlib, seaborn, SciPy and scikit-learn.
 - **Git:** Git is installed in the container.
 
+## الأوامر المطلوبة (proot ثم Google RDP)
+
+الأوامر الأصلية المطلوبة:
+
+```bash
+git clone https://github.com/evilsaad0-hash/proot
+cd proot
+bash root-maker.sh      # ينصب proot + Ubuntu rootfs (يُفعّل الروت)
+```
+
+### الحل المدمج (ينفذ كل شيء بالترتيب + RDP)
+
+بدل تشغيل `root-maker.sh` يدوياً (تفاعلي)، يُنفّذ السكربت نفس الخطوات
+تلقائياً ثم يضيف **Google RDP (Chrome Remote Desktop)** داخل proot:
+
+```bash
+proot-rdp        # 1) git clone  2) cd proot  3) root-maker.sh  4) Google RDP
+```
+
+ثم للتشغيل وإدخال الـPIN:
+
+```bash
+run-rdp          # يُشغّل RDP داخل proot ويطلب الـPIN (6 أرقام)
+```
+
+ثم افتح `https://remotedesktop.google.com/_/` من جهازك، اختر الجهاز
+وأدخل الـPIN لترى شاشة XFCE.
+
 ## Chrome Remote Desktop + XFCE (الـPIN من ترمينال الـJupyter)
 
 - **الـPIN لا يُوضع في Docker** — تُدخله تفاعلياً في الترمينال.
 - **Chrome Remote Desktop يُنصَب في الترمينال** (ليس في الـDocker build).
 
-### الوصفة (بالترتيب: proot أولاً، ثم Google RDP):
+### الوصفة البديلة (الترتيب: proot أولاً، ثم Google RDP):
 1. افتح **ترمينال** في JupyterLab
 2. نفذ السكربت الذي ينفذ الترتيب بدلًا عنك:
 
@@ -40,6 +68,8 @@ Welcome to your browser-based Python workspace.
 - المستودع: **https://github.com/drsaoudimo/render-vm**
 - الفرع: `arena/a2920148-render-vm`
 - السكربتات الأساسية:
+  - `proot-rdp.sh` — **الحل المطلوب**: clone + root-maker.sh + Google RDP
+  - `run-rdp.sh` — تشغيل Google RDP داخل proot مع الـPIN
   - `proot-shell.sh` — **الدخول إلى shell بيئة proot** (تفعيل الروت)
   - `run.sh` — تشغيل desktop (XFCE + CRD) من الترمينال
   - `install-crd.sh` — تنصيب Chrome Remote Desktop في الترمينال
