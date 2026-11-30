@@ -37,11 +37,20 @@ Welcome to your browser-based Python workspace.
 - المستودع: **https://github.com/drsaoudimo/render-vm**
 - الفرع: `arena/a2920148-render-vm`
 - السكربتات الأساسية:
-  - `start-remote-desktop.sh` — تشغيل desktop من الترمينال
+  - `proot-shell.sh` — **الدخول إلى shell بيئة proot** (تفعيل الروت)
+  - `run.sh` — تشغيل desktop (XFCE + CRD) من الترمينال
+  - `install-crd.sh` — تنصيب Chrome Remote Desktop في الترمينال
   - `start-xfce-remote.sh` — تفعيل الـhost بالـPIN داخل proot
   - `install-desktop-xfce.sh` — تنصيب XFCE + CRD (عند الحاجة)
   - `crd_panel.py` — لوحة التحكم الويب (اختياري)
   - `solve-wget-locked.sh` — حل مشاكل wget + proot/rootfs
+
+### دخول بيئة proot
+```bash
+proot-shell
+```
+يُدخلك إلى shell داخل rootfs الـproot (يحتوي على XFCE وكل الأدوات).
+للخروج: `exit`.
 
 ## Important deployment notes
 

@@ -58,11 +58,12 @@ COPY --chown=${NB_UID}:${NB_GID} start-xfce-remote.sh /usr/local/bin/start-xfce-
 COPY --chown=${NB_UID}:${NB_GID} start-remote-desktop.sh /usr/local/bin/start-remote-desktop
 COPY --chown=${NB_UID}:${NB_GID} run.sh /usr/local/bin/run
 COPY --chown=${NB_UID}:${NB_GID} install-crd.sh /usr/local/bin/install-crd
+COPY --chown=${NB_UID}:${NB_GID} proot-shell.sh /usr/local/bin/proot-shell
 COPY crd_panel.py /opt/jupyter/crd_panel.py
 
 RUN chmod +x /usr/local/bin/evilsaad-start /usr/local/bin/start-xfce-remote \
              /usr/local/bin/start-remote-desktop /usr/local/bin/run \
-             /usr/local/bin/install-crd && \
+             /usr/local/bin/install-crd /usr/local/bin/proot-shell && \
     mkdir -p /home/jovyan/work && \
     printf '\n# EVILSAAD JUPYTER\nprintf "\\033[1;35mEVILSAAD JUPYTER\\033[0m\\nPython workspace ready.\\n"\n' >> /home/jovyan/.bashrc
 
