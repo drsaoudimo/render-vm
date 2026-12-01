@@ -1,0 +1,15 @@
+{
+  "name": "dbgaming-jupyter-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static informational site for the DB GAMING JUPYTER workspace, deployable to Netlify.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

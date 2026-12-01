@@ -1,0 +1,10 @@
+# Netlify deployment configuration
+# Publish the Vite build output and redirect all paths to index.html.
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

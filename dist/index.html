@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DB GAMING JUPYTER — Workspace Python dans le navigateur</title>
+    <meta
+      name="description"
+      content="DB GAMING JUPYTER : un espace de travail JupyterLab conteneurisé pour exécuter du Python (NumPy, pandas, scikit-learn) directement dans le navigateur."
+    />
+    <script type="module" crossorigin src="./assets/index-C3tMH3dN.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__inner">
+        <span class="badge">JupyterLab · conteneur Docker</span>
+        <h1>DB GAMING JUPYTER</h1>
+        <p class="hero__sub">
+          Un espace de travail Python complet, accessible depuis votre
+          navigateur. Créez des notebooks, lancez un terminal et analysez vos
+          données — sans installation locale.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#deploy">Déployer</a>
+          <a class="btn btn--ghost" href="#packages">Voir les outils</a>
+        </div>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="section" id="features">
+        <h2>Ce que vous obtenez</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>📓 Notebooks</h3>
+            <p>
+              Créez et exécutez des fichiers <code>.ipynb</code> avec le noyau
+              Python 3 préinstallé.
+            </p>
+          </article>
+          <article class="card">
+            <h3>💻 Terminal</h3>
+            <p>
+              Ouvrez un terminal intégré via le lanceur JupyterLab. Git est déjà
+              présent dans le conteneur.
+            </p>
+          </article>
+          <article class="card">
+            <h3>📊 Data &amp; ML</h3>
+            <p>
+              NumPy, pandas, Matplotlib, seaborn, SciPy et scikit-learn prêts à
+              l'emploi.
+            </p>
+          </article>
+          <article class="card">
+            <h3>🔒 Accès sécurisé</h3>
+            <p>
+              Le serveur exige un jeton <code>JUPYTER_TOKEN</code> ; il refuse
+              de démarrer sans lui.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="packages">
+        <h2>Outils inclus</h2>
+        <p class="muted">
+          Installés dans l'image Docker pour un environnement Python immédiat.
+        </p>
+        <ul class="chips">
+          <li>JupyterLab</li>
+          <li>ipykernel</li>
+          <li>NumPy</li>
+          <li>pandas</li>
+          <li>Matplotlib</li>
+          <li>seaborn</li>
+          <li>SciPy</li>
+          <li>scikit-learn</li>
+          <li>requests</li>
+          <li>BeautifulSoup</li>
+          <li>Pillow</li>
+          <li>Git</li>
+        </ul>
+      </section>
+
+      <section class="section" id="deploy">
+        <h2>Déploiement</h2>
+        <p>
+          Ce dépôt contient un <strong>conteneur JupyterLab</strong> (serveur
+          backend de longue durée). Il est conçu pour tourner sur une plateforme
+          qui exécute des conteneurs Docker — par exemple <strong>Render</strong>,
+          via le fichier <code>render.yaml</code> fourni.
+        </p>
+        <div class="note">
+          <strong>À savoir :</strong> Netlify héberge des sites statiques et des
+          fonctions serverless. Il ne peut pas exécuter un serveur Jupyter
+          persistant. Ce site statique est la vitrine informative du projet ;
+          le conteneur lui-même doit être déployé sur une infrastructure
+          compatible (Render, Fly.io, un VPS…).
+        </div>
+        <h3>Sur Render (recommandé pour le conteneur)</h3>
+        <ol class="steps">
+          <li>Poussez ce dossier vers un dépôt GitHub.</li>
+          <li>Dans Render, choisissez <em>New &gt; Blueprint</em> et connectez le dépôt.</li>
+          <li>
+            Render lit <code>render.yaml</code> et crée le service web Docker.
+          </li>
+          <li>
+            Renseignez <code>JUPYTER_TOKEN</code> avec un secret long et privé.
+          </li>
+          <li>Ouvrez l'URL du service et authentifiez-vous avec le jeton.</li>
+        </ol>
+      </section>
+
+      <section class="section" id="security">
+        <h2>Sécurité &amp; stockage</h2>
+        <ul class="checks">
+          <li><code>JUPYTER_TOKEN</code> est obligatoire ; gardez-le secret.</li>
+          <li>Ne commitez jamais de secrets dans GitHub.</li>
+          <li>
+            Le service gratuit de certaines plateformes peut s'endormir et son
+            système de fichiers est éphémère : attachez un disque persistant
+            monté sur <code>/home/jovyan/work</code> si besoin.
+          </li>
+          <li>
+            Espace à utilisateur unique de confiance : pas
+            d'inscription, d'isolation par utilisateur ou d'hébergement
+            multi-comptes public.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>DB GAMING JUPYTER — espace de travail Python basé sur JupyterLab.</p>
+    </footer>
+
+  </body>
+</html>
